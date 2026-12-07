@@ -42,6 +42,15 @@ struct StatusDot: View {
         Circle()
             .fill(color)
             .frame(width: 9, height: 9)
+            .accessibilityLabel(label)
+    }
+
+    private var label: String {
+        switch status {
+        case UserStatusValue.online: "Online"
+        case UserStatusValue.away: "Away"
+        default: "Offline"
+        }
     }
 
     private var color: Color {
@@ -70,6 +79,7 @@ struct UserSheet: View {
                     if let info = client.users[username] {
                         HStack {
                             StatusDot(status: info.status)
+                                .accessibilityHidden(true)
                             Text(statusLabel(info.status))
                         }
                         if info.privileged {
@@ -208,6 +218,7 @@ struct BrowseSheet: View {
                     VStack(spacing: 12) {
                         Image(systemName: "folder.badge.questionmark")
                             .font(.largeTitle)
+                            .accessibilityHidden(true)
                         Text("Browsing \(username)")
                             .font(.headline)
                         Text("Waiting for the share list…")
@@ -261,6 +272,11 @@ struct FolderRow: View {
                 }
             }
             .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(folderName), \(files.count) files")
+            .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+            .accessibilityHint(expanded ? "Collapses the folder" : "Shows the files in this folder")
+            .accessibilityAddTraits(.isButton)
 
             if expanded {
                 Button {
@@ -292,6 +308,7 @@ struct FolderRow: View {
                             Image(systemName: "arrow.down.circle")
                         }
                         .buttonStyle(.borderless)
+                        .accessibilityLabel("Download \(file.fileName)")
                     }
                 }
             }
@@ -355,5 +372,6 @@ struct TransferRow: View {
             }
         }
         .padding(.vertical, density.padding)
+        .accessibilityElement(children: .combine)
     }
 }

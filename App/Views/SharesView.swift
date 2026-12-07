@@ -111,6 +111,7 @@ struct SharesView: View {
                         HStack {
                             Image(systemName: "folder.fill")
                                 .foregroundStyle(.tint)
+                                .accessibilityHidden(true)
                             VStack(alignment: .leading) {
                                 Text(url.lastPathComponent)
                                 Text(url.deletingLastPathComponent().path)
@@ -119,6 +120,7 @@ struct SharesView: View {
                                     .lineLimit(1)
                             }
                         }
+                        .accessibilityElement(children: .combine)
                     }
                     .onDelete { indexSet in
                         for index in indexSet {
