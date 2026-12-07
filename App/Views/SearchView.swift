@@ -36,6 +36,7 @@ struct SearchView: View {
                                     .foregroundStyle(.secondary)
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel("Close search for \(session.query.rawText)")
                         }
                         let limit = visibleGroups[session.token] ?? Self.groupPageSize
                         ForEach(session.groups.prefix(limit)) { group in
@@ -59,6 +60,7 @@ struct SearchView: View {
                         VStack(spacing: 8) {
                             Image(systemName: "magnifyingglass.circle")
                                 .font(.largeTitle)
+                                .accessibilityHidden(true)
                                 .foregroundStyle(.secondary)
                             Text("No active searches")
                             Text("Searches also support -excluded and \"quoted phrases\".")
@@ -182,6 +184,11 @@ struct SearchFolderSection: View {
                 }
             }
             .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(folderAccessibilityLabel)
+            .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+            .accessibilityHint(expanded ? "Collapses the folder" : "Shows the files in this folder")
+            .accessibilityAddTraits(.isButton)
 
             if expanded {
                 ForEach(hits) { hit in
@@ -189,6 +196,14 @@ struct SearchFolderSection: View {
                 }
             }
         }
+    }
+
+    private var folderAccessibilityLabel: String {
+        var parts = [lastFolderComponent]
+        if let user = username ?? hits.first?.username { parts.append("from \(user)") }
+        parts.append("\(hits.count) files")
+        if hits.contains(where: { $0.freeUploadSlot }) { parts.append("free upload slot") }
+        return parts.joined(separator: ", ")
     }
 
     private var lastFolderComponent: String {
@@ -249,6 +264,7 @@ struct HitRow: View {
                     .font(.title3)
                     .foregroundStyle(hit.freeUploadSlot ? Color.green : accent)
             }
+            .accessibilityLabel("Download options for \(hit.file.fileName)")
         }
         .padding(.vertical, density.padding)
     }

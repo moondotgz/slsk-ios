@@ -48,12 +48,15 @@ struct RoomsListView: View {
                                     Image(systemName: "lock.fill")
                                         .font(.caption)
                                         .foregroundStyle(.tint)
+                                        .accessibilityLabel("Private room")
                                 }
                                 Spacer()
                                 Text("\(room.users.count)")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
+                                    .accessibilityLabel("\(room.users.count) users")
                             }
+                            .accessibilityElement(children: .combine)
                         }
                     }
                 }
@@ -127,6 +130,7 @@ struct RoomChatView: View {
                 } label: {
                     Image(systemName: "person.3")
                 }
+                .accessibilityLabel("Room members")
             }
         }
         .sheet(isPresented: $showMembers) {
@@ -175,13 +179,16 @@ struct RoomMembersSheet: View {
                                     Image(systemName: "crown.fill")
                                         .font(.caption)
                                         .foregroundStyle(.tint)
+                                        .accessibilityLabel("Room owner")
                                 }
                                 if roomHolder.room.operators.contains(user) {
                                     Image(systemName: "checkmark.shield.fill")
                                         .font(.caption)
                                         .foregroundStyle(.blue)
+                                        .accessibilityLabel("Operator")
                                 }
                             }
+                            .accessibilityElement(children: .combine)
                         }
                     }
                 }
@@ -304,6 +311,7 @@ struct PrivateChatView: View {
                 } label: {
                     Image(systemName: "info.circle")
                 }
+                .accessibilityLabel("User details")
             }
         }
         .sheet(isPresented: $showUserSheet) {

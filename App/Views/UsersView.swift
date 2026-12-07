@@ -83,6 +83,7 @@ struct BuddyRow: View {
                             Image(systemName: "crown.fill")
                                 .font(.caption2)
                                 .foregroundStyle(.tint)
+                                .accessibilityLabel("Privileged")
                         }
                         Text("\(info.stats.sharedFiles) files")
                         Text(Format.speed(Double(info.stats.avgSpeed)))
@@ -97,7 +98,9 @@ struct BuddyRow: View {
             Image(systemName: "chevron.right")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

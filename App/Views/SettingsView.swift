@@ -124,6 +124,7 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "hand.thumbsup.fill")
                                 .foregroundStyle(.green)
+                                .accessibilityHidden(true)
                             Text(like)
                             Spacer()
                             Button(role: .destructive) {
@@ -133,6 +134,7 @@ struct SettingsView: View {
                                     .font(.caption)
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel("Remove like \(like)")
                         }
                     }
                     HStack {
@@ -150,6 +152,7 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "hand.thumbsdown.fill")
                                 .foregroundStyle(.red)
+                                .accessibilityHidden(true)
                             Text(hate)
                             Spacer()
                             Button(role: .destructive) {
@@ -159,6 +162,7 @@ struct SettingsView: View {
                                     .font(.caption)
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel("Remove dislike \(hate)")
                         }
                     }
                     HStack {
@@ -176,6 +180,7 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "star.fill")
                                 .foregroundStyle(.yellow)
+                                .accessibilityHidden(true)
                             Text(wish)
                             Spacer()
                             Button(role: .destructive) {
@@ -187,6 +192,7 @@ struct SettingsView: View {
                                     .font(.caption)
                             }
                             .buttonStyle(.borderless)
+                            .accessibilityLabel("Remove wishlist search \(wish)")
                         }
                     }
                     HStack {
@@ -210,10 +216,12 @@ struct SettingsView: View {
                         HStack {
                             Image(systemName: "hand.raised.fill")
                                 .foregroundStyle(.red)
+                                .accessibilityHidden(true)
                             Text(user)
                             Spacer()
                             Button("Unban") { client.unbanUser(user) }
                                 .font(.caption)
+                                .accessibilityLabel("Unban \(user)")
                         }
                     }
                 } header: {
@@ -228,10 +236,12 @@ struct SettingsView: View {
                     ForEach(client.config.ignoredUsers, id: \.self) { user in
                         HStack {
                             Image(systemName: "eye.slash")
+                                .accessibilityHidden(true)
                             Text(user)
                             Spacer()
                             Button("Unignore") { client.unignoreUser(user) }
                                 .font(.caption)
+                                .accessibilityLabel("Unignore \(user)")
                         }
                     }
                 } header: {

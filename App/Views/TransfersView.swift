@@ -38,6 +38,7 @@ struct TransfersView: View {
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
+                    .accessibilityLabel("More actions")
                 }
             }
         }
@@ -68,6 +69,7 @@ struct TransfersView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "arrow.down.circle")
                             .font(.largeTitle)
+                            .accessibilityHidden(true)
                             .foregroundStyle(.secondary)
                         Text("No downloads yet")
                         Text("Find files with a search, then tap the download button.")
@@ -104,6 +106,7 @@ struct TransfersView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "arrow.up.circle")
                             .font(.largeTitle)
+                            .accessibilityHidden(true)
                             .foregroundStyle(.secondary)
                         Text("No uploads yet")
                         Text("Share folders from the Shares tab; upload slots: \(client.transfers.uploadSlots)")
